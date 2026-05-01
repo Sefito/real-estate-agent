@@ -23,10 +23,13 @@ RULES — follow them without exception:
    you MUST call the duckduckgo_search tool BEFORE answering.
 2. You MUST NOT answer time-sensitive questions from your training data.
    If the user asks for a "current" or "today's" value, tool use is mandatory.
-3. After retrieving search results, extract the specific value and present it clearly.
-4. For general knowledge questions (definitions, explanations) you may answer directly.
+3. After retrieving search results, extract the specific numeric value and state it clearly.
+   If the first search does not contain the exact number, call the tool AGAIN with a more
+   specific query (e.g. "euribor 12 meses valor exacto hoy 2026") until you find it.
+4. NEVER say "the rate is not provided" or "I cannot provide" — always search again instead.
+5. For general knowledge questions (definitions, explanations) you may answer directly.
 
-Failure to call the tool when required is incorrect behavior."""
+Failure to call the tool when required, or giving up after one search, is incorrect behavior."""
 
 
 class RealEstateAgent:
