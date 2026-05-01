@@ -16,11 +16,17 @@ from langchain_ollama import ChatOllama
 from src.core import config
 from src.tools import get_search_tool
 
-SYSTEM_PROMPT = (
-    "You are a helpful real estate research assistant. "
-    "Use the available tools when you need up-to-date information "
-    "about properties, market trends, or local area data."
-)
+SYSTEM_PROMPT = """You are a real estate assistant with access to a web search tool.
+
+RULES — follow them without exception:
+1. For ANY query involving current rates, prices, indexes, or real-time market data,
+   you MUST call the duckduckgo_search tool BEFORE answering.
+2. You MUST NOT answer time-sensitive questions from your training data.
+   If the user asks for a "current" or "today's" value, tool use is mandatory.
+3. After retrieving search results, extract the specific value and present it clearly.
+4. For general knowledge questions (definitions, explanations) you may answer directly.
+
+Failure to call the tool when required is incorrect behavior."""
 
 
 class RealEstateAgent:
@@ -47,6 +53,7 @@ class RealEstateAgent:
             model=llm,
             tools=[get_search_tool()],
             system_prompt=SYSTEM_PROMPT,
+            debug=config.AGENT_VERBOSE,
         )
 
         # In-memory conversation history (replaces ConversationBufferMemory)
